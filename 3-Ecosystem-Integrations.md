@@ -1,4 +1,4 @@
-<!-- Source: Devin DeepWiki page 3 · Limen-Neural/plasticity-lab@f5c164a4 -->
+<!-- Refreshed 2026-09-16 by KAI · Limen-Neural/plasticity-lab@5c189c2 (was Devin DeepWiki 2026-07-29 @f5c164a4) -->
 
 # Ecosystem Integrations
 
@@ -19,11 +19,11 @@ The following files were used as context for generating this wiki page:
 
 The ecosystem is connected through two primary avenues:
 1.  **Mandatory Dependency**: The `neuromod` crate, which provides the underlying Spiking Neural Network (SNN) implementation [Cargo.toml:18-18]().
-2.  **Optional Integrations**: The `axon-encoder` and `limbic-critic` crates, which are enabled via the `integration` feature flag to provide a full end-to-end pipeline [Cargo.toml:22-24]().
+2.  **Optional Integration**: The `limbic-critic` crate, enabled via the `critic` feature flag (renamed from `integration` in #67; it no longer pulls `axon-encoder`) [Cargo.toml:55-59]().
 
 ### High-Level Ecosystem Architecture
 
-The following diagram illustrates how `plasticity-lab` (specifically the `SpikenautTrainer`) acts as a bridge between raw environmental data and the neural simulation.
+The following diagram illustrates how `plasticity-lab` (specifically the `PlasticityTrainer`) acts as a bridge between raw environmental data and the neural simulation.
 
 **Diagram: Ecosystem Data Flow**
 ```mermaid
@@ -35,7 +35,7 @@ graph LR
     end
 
     subgraph "plasticity-lab"
-        T["SpikenautTrainer::train_step"]
+        T["PlasticityTrainer::train_step"]
         S["TrainingSummary"]
         BR["bridge::to_neuromodulators"]
     end
@@ -67,15 +67,17 @@ Sources: [Cargo.toml:18-18](), [src/lib.rs:5-7](), [src/trainer.rs:134-145](), [
 
 ---
 
-## Optional Integration Feature
+## Optional Critic Feature
 
-By default, `plasticity-lab` is domain-agnostic and requires pre-processed stimuli and rewards. By enabling the `integration` feature in `Cargo.toml`, the crate activates the `bridge` module and brings in specialized tools for signal processing and reinforcement learning [Cargo.toml:22-24]().
+By default, `plasticity-lab` is domain-agnostic and requires pre-processed stimuli and rewards. By enabling the `critic` feature in `Cargo.toml`, the crate activates the `bridge` module and brings in reinforcement-learning tooling [Cargo.toml:55-59]().
 
-### axon-encoder
-The `axon-encoder` crate is responsible for converting raw floating-point stimuli into the temporal spike trains required by the `SpikingNetwork` [Cargo.toml:20-20](). This decouples the training loop from specific encoding strategies.
+> **Note:** before #67 this feature was named `integration` and also pulled in
+> `axon-encoder` for stimulus encoding. `axon-encoder` was never consumed by
+> this crate, so it was dropped — add it directly to your own `Cargo.toml` if
+> you need it.
 
 ### limbic-critic
-The `limbic-critic` crate provides the reward-shaping logic via `SimpleCritic` or `TDCritic`. It emits a `ModulatorVector` which is converted into `neuromod::NeuroModulators` via the `bridge` module [src/lib.rs:11-14]().
+The `limbic-critic` crate provides the reward-shaping logic via `SimpleCritic` or `TDCritic`. It emits a `ModulatorVector` which is converted into `neuromod::NeuroModulators` via the `bridge` module [src/lib.rs:15-22]().
 
 ### The Bridge Module
 The `bridge` module serves as a translation layer because `limbic-critic` no longer depends directly on `neuromod` [Cargo.toml:16-17](). It provides functions like `to_neuromodulators`, `from_neuromodulators`, and `apply_modulator_vector` to map fields 1:1 between the critic's output and the network's modulators [CHANGELOG.md:9-11]().
@@ -85,7 +87,7 @@ The `bridge` module serves as a translation layer because `limbic-critic` no lon
 graph TD
     subgraph "Code Entity Space"
         CFG["Cargo.toml [feature: integration]"]
-        TRN["SpikenautTrainer::train_step_from_critic"]
+        TRN["PlasticityTrainer::train_step_from_critic"]
         BRG["bridge::apply_modulator_vector"]
         EX["TrainingExample [src/trainer.rs]"]
     end

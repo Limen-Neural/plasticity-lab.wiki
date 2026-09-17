@@ -1,4 +1,4 @@
-<!-- Source: Devin DeepWiki page 5 · Limen-Neural/plasticity-lab@f5c164a4 -->
+<!-- Refreshed 2026-09-16 by KAI · Limen-Neural/plasticity-lab@5c189c2 (was Devin DeepWiki 2026-07-29 @f5c164a4) -->
 
 # Glossary
 
@@ -56,7 +56,7 @@ graph TD
     subgraph "Code Entity Space"
         direction LR
         D["TrainingExample"]
-        E["SpikenautTrainer::train_step"]
+        E["PlasticityTrainer::train_step"]
         F["neuromod::SpikingNetwork::step"]
         G["TrainingSummary"]
     end
@@ -72,7 +72,7 @@ graph TD
 
 ### System Components
 
-#### `SpikenautTrainer`
+#### `PlasticityTrainer`
 The primary controller that manages the evolution of `SpikingNetwork` parameters. It handles the logic of converting scalar rewards into `NeuroModulators` adjustments (clamped `[0.0, 1.0]`) before stepping the simulation.
 - **Key Method:** `train_step` [src/trainer.rs:75-101]()
 - **Key Method:** `run_session` [src/trainer.rs:141-198]()
@@ -117,12 +117,11 @@ graph LR
 
 ## Integration and Ecosystem Terms
 
-- **`axon-encoder`**: An optional integration dependency that converts raw floating-point stimuli into the spike patterns required by the network. [Cargo.toml:20](), [README.md:38]()
-- **`bridge` module**: A set of utilities enabled by the `integration` feature that maps `limbic-critic` outputs to `neuromod` inputs. [src/bridge.rs:3-9]()
-- **`limbic-critic`**: An optional integration dependency responsible for calculating multi-signal rewards (`ModulatorVector`). Includes `SimpleCritic` and `TDCritic`. [Cargo.toml:19](), [src/bridge.rs:57-58]()
+- **`bridge` module**: A set of utilities enabled by the `critic` feature that maps `limbic-critic` outputs to `neuromod` inputs.
+- **`critic` feature**: A Cargo feature flag that enables `limbic-critic` support and the `bridge` module (renamed from `integration` in #67; no longer pulls `axon-encoder`).
+- **`limbic-critic`**: An optional dependency (via the `critic` feature) responsible for calculating multi-signal rewards (`ModulatorVector`). Includes `SimpleCritic` and `TDCritic`.
 - **`neuromod`**: The core simulation engine providing `SpikingNetwork` and `NeuroModulators`. [Cargo.toml:18](), [src/trainer.rs:4]()
 - **`SynapticDistill.jl`**: A Julia-based sister project for knowledge transfer; distinct from the STDP-based learning in this crate. [README.md:39]()
-- **`integration` feature**: A Cargo feature flag that enables `limbic-critic` and `axon-encoder` support. [Cargo.toml:24](), [README.md:110-128]()
 
 **Sources:** [Cargo.toml:18-24](), [src/bridge.rs:1-12](), [README.md:31-51]()
 
@@ -136,7 +135,7 @@ graph LR
 | **cargo-tarpaulin** | Coverage Tool | Generates code coverage reports in CI. |
 | **Codecov** | Coverage Hosting | Service for tracking test coverage trends. |
 | **MIT / Apache-2.0** | Permissive Licenses | The dual-licensing scheme (switched from GPL-3.0). [Cargo.toml:6](), [CHANGELOG.md:25]() |
-| **Qodana** | Static Analysis | JetBrains platform for code quality and license compliance. |
+| **DeepSource** | Static Analysis | Rust + secrets analyzers in `.deepsource.toml` (#69); replaced Qodana, which was removed after the Cloud membership expired (#63). |
 | **REUSE / SPDX** | License Standards | Standards for declaring licenses in source headers. [src/trainer.rs:1](), [CHANGELOG.md:29]() |
 
 **Sources:** [Cargo.toml:6](), [CHANGELOG.md:25-30](), [src/trainer.rs:1]()

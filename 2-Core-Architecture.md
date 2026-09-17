@@ -1,4 +1,4 @@
-<!-- Source: Devin DeepWiki page 2 · Limen-Neural/plasticity-lab@f5c164a4 -->
+<!-- Refreshed 2026-09-16 by KAI · Limen-Neural/plasticity-lab@5c189c2 (was Devin DeepWiki 2026-07-29 @f5c164a4) -->
 
 # Core Architecture
 
@@ -24,7 +24,7 @@ The architecture is built around a three-stage pipeline:
 
 ## The Simulation Pipeline
 
-The `SpikenautTrainer` acts as the primary controller. [src/trainer.rs:56-59](). It orchestrates the interaction between the `TrainingConfig`, which defines the hyperparameters, and the `neuromod::SpikingNetwork`, which serves as the core simulation engine. [src/trainer.rs:75-80]()
+The `PlasticityTrainer` acts as the primary controller. [src/trainer.rs:56-59](). It orchestrates the interaction between the `TrainingConfig`, which defines the hyperparameters, and the `neuromod::SpikingNetwork`, which serves as the core simulation engine. [src/trainer.rs:75-80]()
 
 ### Training Loop Logic
 The training process is typically executed via `run_session`, which iterates over a batch of `TrainingExample` objects. [src/trainer.rs:141-145](). For each example, the trainer updates the network's internal `NeuroModulators` based on the provided reward before calling the network's `step` function. [src/trainer.rs:159-162]()
@@ -36,7 +36,7 @@ graph TD
         A["TrainingExample (stimuli, reward)"]
     end
 
-    subgraph "SpikenautTrainer::train_step"
+    subgraph "PlasticityTrainer::train_step"
         B["Update NeuroModulators"]
         C["network.step(stimuli, modulators)"]
         B --> C
@@ -64,8 +64,8 @@ The system is composed of several interlocking entities that manage configuratio
 
 | Entity | Role | Source |
 | :--- | :--- | :--- |
-| `TrainingConfig` | Holds hyperparameters like `learning_rate` and `homeostasis_strength`. | [src/config.rs:20-43]() |
-| `SpikenautTrainer` | The engine that consumes `TrainingExample` and drives the `SpikingNetwork`. | [src/trainer.rs:56-59]() |
+| `TrainingConfig` | Holds the session-behavior flag `use_reward_modulation` (removed placeholder knobs are documented in [TrainingConfig](2.1-TrainingConfig)). | [src/config.rs:29-37]() |
+| `PlasticityTrainer` | The engine that consumes `TrainingExample` and drives the `SpikingNetwork`. | [src/trainer.rs:56-59]() |
 | `TrainingExample` | A container for a single time-step's `stimuli` (input) and `reward` (feedback). | [src/trainer.rs:30-37]() |
 | `TrainingSummary` | A telemetry struct containing `threshold_drifts`, `weight_drifts`, and spike counts. | [src/trainer.rs:10-24]() |
 
@@ -74,16 +74,13 @@ This diagram illustrates how the `plasticity-lab` structs interface with the ext
 
 ```mermaid
 classDiagram
-    class SpikenautTrainer {
+    class PlasticityTrainer {
         +TrainingConfig config
         +train_step(network: &mut SpikingNetwork, stimuli: &[f32], reward: f32)
         +run_session(network: &mut SpikingNetwork, batch: &[TrainingExample])
     }
     class TrainingConfig {
-        +f32 learning_rate
-        +f32 homeostasis_strength
         +bool use_reward_modulation
-        +usize batch_size
     }
     class SpikingNetwork {
         <<external: neuromod>>
@@ -99,10 +96,10 @@ classDiagram
         +Vec~u64~ per_neuron_spikes
     }
 
-    SpikenautTrainer *-- TrainingConfig : "config"
-    SpikenautTrainer ..> SpikingNetwork : "orchestrates"
-    SpikenautTrainer ..> TrainingSummary : "produces"
-    SpikenautTrainer ..> TrainingExample : "consumes"
+    PlasticityTrainer *-- TrainingConfig : "config"
+    PlasticityTrainer ..> SpikingNetwork : "orchestrates"
+    PlasticityTrainer ..> TrainingSummary : "produces"
+    PlasticityTrainer ..> TrainingExample : "consumes"
 ```
 Sources: [src/trainer.rs:11-59](), [src/config.rs:20-43](), [src/lib.rs:5-8]()
 
@@ -124,5 +121,5 @@ Sources: [src/trainer.rs:85-101](), [CHANGELOG.md:20-20]()
 For deeper technical dives into specific parts of the architecture, refer to the following child pages:
 
 *   **[TrainingConfig](#2.1)**: Detailed reference for hyperparameters, default values, and JSON serialization. Covers how `#[serde(default)]` handles missing fields like `use_reward_modulation`. [src/config.rs:20-43]()
-*   **[SpikenautTrainer](#2.2)**: Deep dive into the training loop, including specialized methods like `train_step_with_modulators` and `train_step_from_critic` (available via the `integration` feature). [src/trainer.rs:56-133]()
+*   **[PlasticityTrainer](#2.2)**: Deep dive into the training loop, including specialized methods like `train_step_with_modulators` and `train_step_from_critic` (available via the `critic` feature). [src/trainer.rs:56-133]()
 *   **[TrainingSummary and Metrics](#2.3)**: Explanation of how drift (final state - initial snapshot) is calculated for weights and thresholds, and how per-neuron spike counts are tracked. [src/trainer.rs:10-24](), [src/trainer.rs:151-153]()
