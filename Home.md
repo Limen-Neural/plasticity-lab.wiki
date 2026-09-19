@@ -1,5 +1,7 @@
 # plasticity-lab
 
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/plasticity-lab?branch=main)
+
 > Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `b7b97028`, branch `main`),
 > refreshed by **Devin (Cognition)** 2026-09-18 against `main` @ `b7b97028`.
 >
