@@ -36,6 +36,22 @@ The legacy `integration` feature was renamed to `critic` (#67) and no longer tra
 
 ---
 
+## 0.2.1 (2026-09-19, published to crates.io)
+
+- CI now builds and tests `--no-default-features` and `--features critic` explicitly, and `tests/feature_matrix.rs` guards against optional sister crates leaking into the core API.
+- `train_step` skips neuromodulator updates for every non-finite reward (NaN and ±infinity), not only NaN. Session preflight still rejects infinite rewards, and `avg_reward` omits non-finite values.
+- The starter session in the docs seeds a nonzero equal-share weight budget, with a smoke test proving spikes and weight drift occur.
+- The Linear release workflow targets the `plasticity-lab` pipeline by name, supports dry runs, and fails closed on a mismatched release.
+
+## Unreleased (on `main` @ `c80fac2`)
+
+- **Held-out evaluation:** `EvaluationExample`, `EvaluationSummary`, `eval_step*`, `run_eval*` (see [Held-Out Evaluation](2.5-Held-Out-Evaluation)).
+- **Reward mapping:** `RewardMapping` and its validated builder, owned by `TrainingConfig::reward_mapping`; defaults preserve prior behavior (see [TrainingConfig](2.2-TrainingConfig)).
+- **Delayed-reward association benchmark** in `tests/association.rs`, with its record in `docs/benchmarks/delayed-association.md`.
+- **Fix:** session reward means accumulate in `f64`, so finite extreme rewards no longer overflow `TrainingSummary::avg_reward` (#115, #118).
+- **Dependencies:** registry `neuromod 0.7.0` is required.
+- **Breaking:** `TrainerError::EmptyBatch` and `InvalidSample` now display evaluation-neutral text (`empty batch`, `invalid sample`).
+
 ## Data Flow: Natural Language to Code Entities
 
 The following diagram maps high-level conceptual changes mentioned in the changelog to their specific implementations within the Rust source code.

@@ -128,3 +128,8 @@ graph LR
 - [src/lib.rs:19-21]()
 - [src/lib.rs:65-66]()
 - [src/lib.rs:74-75]()
+
+
+## Held-Out Evaluation (unreleased)
+
+`src/evaluation.rs` adds plasticity-frozen evaluation (`eval_step*`, `run_eval*`) through neuromod's `step_frozen_with_rng`. See [Held-Out Evaluation](2.5-Held-Out-Evaluation).

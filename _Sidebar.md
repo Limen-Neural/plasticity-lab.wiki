@@ -10,6 +10,7 @@
 - [2.2. TrainingConfig](2.2-TrainingConfig)
 - [2.3. Observer & Telemetry](2.3-Observer-Telemetry)
 - [2.4. Limbic Bridge (critic feature)](2.4-Limbic-Bridge-critic-feature)
+- [2.5. Held-Out Evaluation](2.5-Held-Out-Evaluation)
 - [3. Quality & CI/CD](3-Quality-CICD)
 - [3.1. CI Pipeline](3.1-CI-Pipeline)
 - [3.2. Static Analysis & Code Review Standards](3.2-Static-Analysis-Code-Review-Standards)

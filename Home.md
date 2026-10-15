@@ -1,12 +1,25 @@
 # plasticity-lab
 
+![Banner](images/banner.jpg)
+
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/plasticity-lab?branch=main)
 
 **The plasticity-lab crate provides a generic, domain-agnostic training infrastructure for reward-modulated spiking neural networks (SNNs).**
 
 
 
-> Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `b7b97028`, branch `main`) by **Devin (Cognition)** against `main` @ `b7b9702`.
+| | |
+|--|--|
+| **Version** | **0.2.1** on crates.io (`Cargo.toml`); `main` carries unreleased evaluation and reward-mapping work |
+| **Tip (main)** | `c80fac2` |
+| **MSRV** | 1.98.1 · **Edition** 2024 |
+| **Depends on** | `neuromod 0.7.0`, optional `limbic-critic 0.3.0` (`critic` feature) |
+| **License** | MIT OR Apache-2.0 |
+
+> [!IMPORTANT]
+> **Refreshed by Wiki Keeper (Grok Bot) to main @ `c80fac2`.** New: [Held-Out Evaluation](2.5-Held-Out-Evaluation), `RewardMapping` in [TrainingConfig](2.2-TrainingConfig), and 0.2.1 plus unreleased notes in [Changelog](5-Changelog-Versioning). Code always wins over DeepWiki/Notion.
+
+> Originally mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `b7b97028`, branch `main`) by **Devin (Cognition)** against `main` @ `b7b9702`.
 > Source: [Devin wiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/plasticity-lab?branch=main)
 
 ## Start here
@@ -21,7 +34,7 @@
 | [6. Glossary](6-Glossary) | Sources: README.md:1-38, src/lib.rs:3-15 |
 
 <details>
-<summary><b>Full index</b> — 20 pages</summary>
+<summary><b>Full index</b> — 21 pages</summary>
 
 - [1. Overview](1-Overview)
 - [1.1. Ecosystem & Architecture](1.1-Ecosystem-Architecture)
@@ -33,6 +46,7 @@
 - [2.2. TrainingConfig](2.2-TrainingConfig)
 - [2.3. Observer & Telemetry](2.3-Observer-Telemetry)
 - [2.4. Limbic Bridge (critic feature)](2.4-Limbic-Bridge-critic-feature)
+- [2.5. Held-Out Evaluation](2.5-Held-Out-Evaluation)
 - [3. Quality & CI/CD](3-Quality-CICD)
 - [3.1. CI Pipeline](3.1-CI-Pipeline)
 - [3.2. Static Analysis & Code Review Standards](3.2-Static-Analysis-Code-Review-Standards)
@@ -48,6 +62,6 @@
 
 ---
 
-*Last updated: 2026-09-18*
-*Updated by: Devin (Cognition)*
-*Package tip reference: `b7b9702` (main)*
+*Last updated: 2026-10-14*
+*Updated by: Wiki Keeper (Grok Bot)*
+*Package tip reference: `c80fac2` (main)*
