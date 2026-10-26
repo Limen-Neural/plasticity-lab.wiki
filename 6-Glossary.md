@@ -131,7 +131,7 @@ Sources: [src/trainer.rs:41-142](), [src/config.rs:22-28]()
 
 *   **Cargo-deny**: A linter tool used to check dependency licenses, advisories, and source repositories against policies defined in `deny.toml` [README.md:69-70]().
 *   **Clippy**: The standard Rust linter, enforced in CI pipeline checks with `-D warnings` [README.md:69-70]().
-*   **MSRV**: Minimum Supported Rust Version. Pinned to `1.98.1` in `rust-toolchain.toml` [README.md:65-65]().
+*   **MSRV**: Minimum Supported Rust Version. Pinned to `1.99.0` in `rust-toolchain.toml` [README.md:65-65]().
 *   **REUSE**: A standard for communicating licensing and copyright information, enforcing dual MIT OR Apache-2.0 headers across files [README.md:24-24]().
 *   **Tarpaulin**: A code coverage reporting tool for Rust used in the CI pipeline to generate metrics for Codecov [README.md:69-70]().
 

@@ -11,10 +11,13 @@
 | | |
 |--|--|
 | **Version** | **0.2.1** on crates.io (`Cargo.toml`); `main` carries unreleased evaluation and reward-mapping work |
-| **Tip (main)** | `c80fac2` |
-| **MSRV** | 1.98.1 · **Edition** 2024 |
+| **Tip (main)** | `89a3eba` |
+| **MSRV** | 1.99.0 · **Edition** 2024 |
 | **Depends on** | `neuromod 0.7.0`, optional `limbic-critic 0.3.0` (`critic` feature) |
 | **License** | MIT OR Apache-2.0 |
+
+> [!NOTE]
+> **Updated 2026-10-26 to main @ `89a3eba`.** MSRV raised from 1.98.1 to **1.99.0** ([#121](https://github.com/Limen-Neural/plasticity-lab/pull/121)): `rust-toolchain.toml`, `package.rust-version`, every CI job (including `msrv` and `browser-wasm`), both `rust:1.99.0-slim-bookworm` images, and `.devin/blueprint.yaml` moved together. The `Cargo.toml` comment now says the pin is at or above neuromod 0.7.0's MSRV rather than equal to it. Dependabot also bumped `serde_json` to 1.0.154 and `linear-release-action` to 0.18.1. No library code changed.
 
 > [!IMPORTANT]
 > **Refreshed by Wiki Keeper (Grok Bot) to main @ `c80fac2`.** New: [Held-Out Evaluation](2.5-Held-Out-Evaluation), `RewardMapping` in [TrainingConfig](2.2-TrainingConfig), and 0.2.1 plus unreleased notes in [Changelog](5-Changelog-Versioning). Code always wins over DeepWiki/Notion.

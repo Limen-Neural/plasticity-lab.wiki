@@ -43,7 +43,9 @@ The legacy `integration` feature was renamed to `critic` (#67) and no longer tra
 - The starter session in the docs seeds a nonzero equal-share weight budget, with a smoke test proving spikes and weight drift occur.
 - The Linear release workflow targets the `plasticity-lab` pipeline by name, supports dry runs, and fails closed on a mismatched release.
 
-## Unreleased (on `main` @ `c80fac2`)
+## Unreleased (on `main` @ `89a3eba`)
+
+- **MSRV 1.99.0:** raised from 1.98.1, with the pinned toolchain, CI jobs, devcontainer, Cursor, and Devin environments moving in lockstep (#121, `89a3eba`).
 
 - **Held-out evaluation:** `EvaluationExample`, `EvaluationSummary`, `eval_step*`, `run_eval*` (see [Held-Out Evaluation](2.5-Held-Out-Evaluation)).
 - **Reward mapping:** `RewardMapping` and its validated builder, owned by `TrainingConfig::reward_mapping`; defaults preserve prior behavior (see [TrainingConfig](2.2-TrainingConfig)).

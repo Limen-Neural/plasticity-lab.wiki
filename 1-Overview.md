@@ -115,6 +115,6 @@ Sources: [README.md:85-108](), [src/config.rs:10-30](), [src/trainer.rs:25-60]()
 Detailed technical documentation is organized into the following child pages:
 
 *   **[Ecosystem & Architecture](#1.1)** — How `plasticity-lab` fits within the Limen-Neural ecosystem (`neuromod`, `limbic-critic`, `axon-encoder`, `SynapticDistill.jl`), ownership boundaries, and the data-flow pipeline from encoded stimuli through reward shaping to plasticity updates.
-*   **[Getting Started](#1.2)** — Cloning, dev container or local Rust toolchain setup (Rust 1.98.1), first build/test commands, and feature flag configurations (`default`, `critic`, `wasm-js`).
+*   **[Getting Started](#1.2)** — Cloning, dev container or local Rust toolchain setup (Rust 1.99.0), first build/test commands, and feature flag configurations (`default`, `critic`, `wasm-js`).
 
 Sources: [README.md:31-70](), [AGENTS.md:30-41]()

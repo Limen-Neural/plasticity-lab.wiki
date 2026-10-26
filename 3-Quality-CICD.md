@@ -29,7 +29,7 @@ The primary validation engine executes a linear sequence of checks across multip
 ```mermaid
 graph TD
     Trigger["push/pull_request (.github/workflows/ci.yml)"] --> Checkout["actions/checkout"]
-    Checkout --> Toolchain["dtolnay/rust-toolchain (1.98.1)"]
+    Checkout --> Toolchain["dtolnay/rust-toolchain (1.99.0)"]
     Toolchain --> ValidateJob["Job: validate (.github/workflows/ci.yml:10-136)"]
     
     subgraph "Quality Checks"
@@ -51,7 +51,7 @@ graph TD
 
 ## 3.1 CI Pipeline
 
-The CI pipeline is defined in `.github/workflows/ci.yml` and serves as the primary gatekeeper. It enforces formatting, clippy linting, license/advisory checks via `cargo-deny`, comprehensive testing across multiple operating systems, and packaging dry-runs. Key configurations include the MSRV job pinned to Rust `1.98.1` [.github/workflows/ci.yml:137-170](), a dedicated browser WASM job for target verification [.github/workflows/ci.yml:171-187](), and tarpaulin-based coverage reporting.
+The CI pipeline is defined in `.github/workflows/ci.yml` and serves as the primary gatekeeper. It enforces formatting, clippy linting, license/advisory checks via `cargo-deny`, comprehensive testing across multiple operating systems, and packaging dry-runs. Key configurations include the MSRV job pinned to Rust `1.99.0` [.github/workflows/ci.yml:137-170](), a dedicated browser WASM job for target verification [.github/workflows/ci.yml:171-187](), and tarpaulin-based coverage reporting.
 
 For details, see [CI Pipeline](#3.1).
 
